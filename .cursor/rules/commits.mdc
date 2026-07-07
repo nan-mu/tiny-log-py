@@ -1,0 +1,12 @@
+---
+description: Commit message format and behavior
+alwaysApply: true
+---
+
+# Commits
+
+- **Format** (blank line between sections):
+  `<icon> <type>: <subject>` (English imperative)
+  `<detail>` (English, focus on WHY, each line describes one thing)
+  `<zh_summary>` (Chinese, single line matching subject)
+- **Behavior**: Generate from context ONLY. NO workspace reading, Limited `git diff/status`, NO auto-commit unless authorized. Ask if context is missing.

@@ -18,7 +18,7 @@ def test_default_scope_and_level_format():
     line = _capture(lambda output: info("boot", file=output))
 
     assert "\033[34m[INFO]\033[0m" in line
-    assert "\033[32m[libbpf-mcu]\033[0m" in line
+    assert "\033[32m[default]\033[0m" in line
     assert "\033[37m" in line
     assert " : boot" in line
 
@@ -53,11 +53,11 @@ def test_context_scope_affects_nested_logs_and_restores_parent():
     info("root-again", file=output)
 
     lines = output.getvalue().splitlines()
-    assert "[libbpf-mcu]" in lines[0]
+    assert "[default]" in lines[0]
     assert "[outer]" in lines[1]
     assert "[inner]" in lines[2]
     assert "[outer]" in lines[3]
-    assert "[libbpf-mcu]" in lines[4]
+    assert "[default]" in lines[4]
 
 
 # Decorator usage is intended for function-level logging policy. It should beat
@@ -98,7 +98,7 @@ def test_formulaic_style_changes_function_output():
 
     assert "[INFO]" in line
     assert "->" in line
-    assert "[libbpf-mcu]" in line
+    assert "[default]" in line
     assert ":ready" in line
     assert "\033[37m" not in line
 
@@ -115,11 +115,11 @@ def test_formulaic_style_accepts_only_english_ascii_formula():
 def test_functional_style_changes_context_output():
     output = StringIO()
 
-    with set_scope("driver", disabled_blocks=["timestamp"], colors={"scope": "magenta"}):
+    with set_scope("worker", disabled_blocks=["timestamp"], colors={"scope": "magenta"}):
         info("init", file=output)
 
     line = output.getvalue()
-    assert "\033[35m[driver]\033[0m" in line
+    assert "\033[35m[worker]\033[0m" in line
     assert "\033[37m" not in line
     assert "init" in line
 
