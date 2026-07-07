@@ -1,0 +1,16 @@
+[workspace]
+authors = ["nan-mu <mu.nan.11@outlook.com>"]
+channels = ["conda-forge"]
+name = "tiny-log"
+platforms = ["osx-arm64"]
+version = "0.0.1"
+
+[tasks]
+test = "pytest"
+
+[dependencies]
+python = ">=3.11"
+pytest = ">=8.0"
+
+[pypi-dependencies]
+tiny-log = { path = ".", editable = true }
